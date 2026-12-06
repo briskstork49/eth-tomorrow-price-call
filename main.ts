@@ -5,6 +5,9 @@ const ENTRY = `Call: ETH closes tomorrow near $1,480 — a relief rally, not a r
 if (ENTRY.length < 1 || ENTRY.length > 600) {
   throw new Error(`entry must be 1-600 characters, got ${ENTRY.length}`);
 }
+if (ENTRY.includes("\n") || !ENTRY.includes("Invalidation:")) {
+  throw new Error("entry must be a single paragraph containing an Invalidation: level");
+}
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", ENTRY, "utf8");
